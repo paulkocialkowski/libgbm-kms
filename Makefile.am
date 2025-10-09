@@ -19,22 +19,25 @@ libgbm_la_CFLAGS =	\
 libgbm_la_LDFLAGS = -version-info 1:0:0
 
 libgbm_kms_la_SOURCES =	\
+	libkms/api.c	\
+	libkms/dumb.c	\
+	libkms/linux.c	\
 	backend_kms.c
 
 libgbm_kms_la_LIBADD =	\
-	@LIBKMS_LIBS@	\
 	@LIBDRM_LIBS@	\
 	@WAYLAND_KMS_LIBS@
 
 libgbm_kms_la_CFLAGS =	\
-	@LIBKMS_CFLAGS@	\
 	@LIBDRM_CFLAGS@	\
-	@WAYLAND_KMS_CFLAGS@
+	@WAYLAND_KMS_CFLAGS@	\
+	-Ilibkms
 
 libgbm_kms_la_LDFLAGS = -version-info 1:0:0
 
 extdir = $(includedir)/gbm
 ext_HEADERS =		\
+	libkms/libkms.h	\
 	gbm.h		\
 	gbmint.h	\
 	common.h	\
