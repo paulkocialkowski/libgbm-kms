@@ -514,6 +514,27 @@ gbm_bo_create_with_modifiers(struct gbm_device *gbm,
    return gbm->bo_create(gbm, width, height, format, 0, modifiers, count);
 }
 
+GBM_EXPORT struct gbm_bo *
+gbm_bo_create_with_modifiers2(struct gbm_device *gbm,
+                              uint32_t width, uint32_t height,
+                              uint32_t format,
+                              const uint64_t *modifiers,
+                              const unsigned int count,
+                              uint32_t flags)
+{
+   if (width == 0 || height == 0) {
+      errno = EINVAL;
+      return NULL;
+   }
+
+   if ((count && !modifiers) || (modifiers && !count)) {
+      errno = EINVAL;
+      return NULL;
+   }
+
+   return gbm->bo_create(gbm, width, height, format, 0, modifiers, count);
+}
+
 /**
  * Create a gbm buffer object from a foreign object
  *
